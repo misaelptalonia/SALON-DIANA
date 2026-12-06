@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salón Diana | Experiencias Irrepetibles</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond (Editorial Luxury), Cinzel (Architectural), Plus Jakarta Sans (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cinzel"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#060B08',
+            emeraldDeep: '#0B1910',
+            forestBrand: '#164A21',
+            forestRich: '#1E632D',
+            champagne: '#D4AF37',
+            champagneLight: '#F3E5AB',
+            alabaster: '#F8F7F2',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Brand Identity Palette inspired by Salón Diana Crest (#164A21 Forest Green + Champagne Gold + Obsidian) */
+    body {
+      background-color: #060B08;
+      color: #F8F7F2;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B58E22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bg-gold-gradient {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 55%, #B58E22 100%);
+    }
+
+    .bg-forest-gradient {
+      background: linear-gradient(135deg, #1A5727 0%, #113B1A 100%);
+    }
+
+    /* Subtle Neoclassical Architectural Grid */
+    .arch-grid {
+      background-size: 64px 64px;
+      background-image: 
+        linear-gradient(to right, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 74, 33, 0.08) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism Panels with Emerald & Gold Tints */
+    .glass-panel {
+      background: rgba(11, 25, 16, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 22px 45px -15px rgba(22, 74, 33, 0.45);
+    }
+
+    /* Smooth Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Range Slider for Capacity Simulator */
+    input[type="range"].diana-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+    input[type="range"].diana-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 100%);
+      border: 3px solid #164A21;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.6);
+    }
+
+    /* Ambient Mood Overlays for Hero */
+    .mood-emerald {
+      background: radial-gradient(circle at 50% 35%, rgba(22, 74, 33, 0.42) 0%, rgba(6, 11, 8, 0.80) 65%, #060B08 100%);
+    }
+    .mood-gold {
+      background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.24) 0%, rgba(6, 11, 8, 0.82) 65%, #060B08 100%);
+    }
+    .mood-royal {
+      background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.22) 0%, rgba(6, 11, 8, 0.84) 65%, #060B08 100%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060B08;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #164A21;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne selection:text-obsidian">
+
+  <!-- ==================== ADMIN ACTIVE TOP RIBBON (Visible when Admin is logged in) ==================== -->
+  <div id="adminActiveBanner" class="hidden sticky top-0 z-50 bg-gradient-to-r from-[#0F3818] via-[#164A21] to-[#0F3818] text-alabaster px-4 py-2.5 border-b border-champagne/50 shadow-xl">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="font-semibold tracking-wide uppercase text-champagneLight">Panel Administrador Activo</span>
+        <span class="hidden md:inline text-emerald-100/80">| Gestiona fotos, videos, redes sociales y seguimiento de prospectos.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openAdminStudio('upload')" class="px-3 py-1.5 rounded-lg bg-obsidian text-champagneLight font-medium hover:bg-zinc-900 transition flex items-center gap-1.5 border border-champagne/40">
+          <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+          <span>Subir Contenido</span>
+        </button>
+        <button onclick="openAdminStudio('leads')" class="px-3 py-1.5 rounded-lg bg-obsidian/80 text-white font-medium hover:bg-obsidian transition flex items-center gap-1.5">
+          <i data-lucide="users" class="w-4 h-4 text-champagne"></i>
+          <span>Prospectos (<span id="bannerLeadCount">2</span>)</span>
+        </button>
+        <button onclick="openAdminStudio('settings')" class="px-3 py-1.5 rounded-lg bg-obsidian/80 text-white font-medium hover:bg-obsidian transition flex items-center gap-1.5">
+          <i data-lucide="share-2" class="w-4 h-4 text-emerald-400"></i>
+          <span>Redes & Contacto</span>
+        </button>
+        <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-red-950/90 text-red-200 hover:bg-red-900 transition text-xs font-medium">
+          Salir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NAVIGATION HEADER ==================== -->
+  <header id="mainHeader" class="fixed w-full z-40 transition-all duration-300 bg-obsidian/80 backdrop-blur-xl border-b border-champagne/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Official Crest & Brand Identity -->
+        <a href="#inicio" class="flex items-center gap-3.5 group">
+          <div id="brandLogoContainer" class="w-12 h-12 rounded-xl bg-alabaster border-2 border-champagne/70 flex items-center justify-center p-1 shadow-md shadow-forestBrand/30 group-hover:scale-105 transition overflow-hidden">
+            <!-- Custom Architectural Vector Crest inspired directly by Salón Diana's Official Logo -->
+            <svg id="brandDefaultSvg" class="w-full h-full text-forestBrand" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Pediment / Frontón -->
+              <circle cx="60" cy="7" r="4" stroke="currentColor" stroke-width="3"/>
+              <path d="M14 26L60 11L106 26V36H14V26Z" stroke="currentColor" stroke-width="3" fill="white"/>
+              <path d="M24 29L60 17L96 29H24Z" fill="currentColor"/>
+              <!-- Left Ionic Column -->
+              <circle cx="21" cy="42" r="4.5" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="35" cy="42" r="4.5" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="22" y="47" width="12" height="63" stroke="currentColor" stroke-width="2.5"/>
+              <line x1="26" y1="47" x2="26" y2="110" stroke="currentColor" stroke-width="1.8"/>
+              <line x1="30" y1="47" x2="30" y2="110" stroke="currentColor" stroke-width="1.8"/>
+              <!-- Right Ionic Column -->
+              <circle cx="85" cy="42" r="4.5" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="99" cy="42" r="4.5" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="86" y="47" width="12" height="63" stroke="currentColor" stroke-width="2.5"/>
+              <line x1="90" y1="47" x2="90" y2="110" stroke="currentColor" stroke-width="1.8"/>
+              <line x1="94" y1="47" x2="94" y2="110" stroke="currentColor" stroke-width="1.8"/>
+              <!-- Intertwined Calligraphic Monogram S & D -->
+              <path d="M56 54C47 50 42 56 46 63C50 70 61 73 57 82C53 89 43 85 45 78" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M53 76C64 74 74 80 71 91C68 100 56 101 52 94C49 88 55 81 62 84" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Base Pedestal -->
+              <rect x="14" y="112" width="92" height="12" stroke="currentColor" stroke-width="3"/>
+              <rect x="42" y="115" width="36" height="6" fill="currentColor"/>
+            </svg>
+            <img id="brandCustomImg" src="" alt="Logo Salón Diana" class="hidden w-full h-full object-contain" />
+          </div>
+          <div>
+            <span class="block font-display text-lg sm:text-xl font-bold tracking-[0.2em] text-alabaster group-hover:text-champagneLight transition">
+              SALÓN DIANA
+            </span>
+            <span class="block text-[10px] tracking-[0.26em] uppercase text-champagne font-semibold">
+              Experiencias Irrepetibles
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+          <a href="#experiencia" class="hover:text-champagneLight transition">La Experiencia</a>
+          <a href="#eventos-aforo" class="hover:text-champagneLight transition">Eventos & Aforo</a>
+          <a href="#todo-incluido" class="hover:text-champagneLight transition">Servicios 360°</a>
+          <a href="#galeria" class="hover:text-champagneLight transition">Galería</a>
+          <a href="#anfitrion" class="hover:text-champagneLight transition">Dirección</a>
+          <a href="#contacto" class="hover:text-champagneLight transition">Ubicación & Contacto</a>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="hidden sm:flex items-center gap-3">
+          <button id="headerAdminBtn" onclick="handleAdminTrigger()" class="px-3.5 py-2.5 rounded-xl border border-champagne/25 bg-forestBrand/25 hover:bg-forestBrand/45 text-zinc-200 hover:text-white text-xs font-medium transition flex items-center gap-2" title="Panel de Administración">
+            <i data-lucide="shield-check" class="w-4 h-4 text-champagne"></i>
+            <span id="headerAdminLabel">Admin</span>
+          </button>
+          <a href="#contacto" class="px-5 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm shadow-lg shadow-champagne/20 hover:brightness-110 transition">
+            Agendar Visita Privada
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center gap-2 lg:hidden">
+          <button onclick="handleAdminTrigger()" class="p-2.5 rounded-xl border border-champagne/25 bg-forestBrand/25 text-champagne" aria-label="Acceso Administrador">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </button>
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl border border-white/15 bg-white/5 text-alabaster" aria-label="Abrir Menú">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-emeraldDeep/98 backdrop-blur-2xl border-b border-champagne/25 px-4 pt-3 pb-6 space-y-2">
+      <a href="#experiencia" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-forestBrand/30 hover:text-champagneLight">La Experiencia</a>
+      <a href="#eventos-aforo" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-forestBrand/30 hover:text-champagneLight">Eventos & Capacidad (100–900)</a>
+      <a href="#todo-incluido" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-forestBrand/30 hover:text-champagneLight">Servicios Todo Incluido</a>
+      <a href="#galeria" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-forestBrand/30 hover:text-champagneLight">Galería & Videos</a>
+      <a href="#anfitrion" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-forestBrand/30 hover:text-champagneLight">Atención Personalizada</a>
+      <a href="#contacto" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-forestBrand/30 hover:text-champagneLight">Ubicación & Contacto</a>
+      <div class="pt-3 border-t border-white/10">
+        <a href="#contacto" onclick="toggleMobileMenu()" class="block w-full text-center py-3.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm">
+          Solicitar Atención Personalizada
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION (IMMERSIVE FIRST IMPRESSION) ==================== -->
+  <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
+    <!-- Dynamic Background Media (Image or Video managed from Admin Panel) -->
+    <div id="heroMediaWrapper" class="absolute inset-0 z-0">
+      <img 
+        id="heroBgImage"
+        src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2000&q=85" 
+        onerror="this.src='https://placehold.co/1920x1080/0B1910/D4AF37?text=Salon+Diana+Experiencias+Irrepetibles'"
+        alt="Salón Diana gala y arquitectura" 
+        class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
+      />
+      <video 
+        id="heroBgVideo" 
+        class="hidden w-full h-full object-cover object-center" 
+        autoplay loop muted playsinline
+      ></video>
+    </div>
+
+    <!-- Lighting Mood Overlay -->
+    <div id="heroMoodOverlay" class="absolute inset-0 z-10 mood-emerald transition-all duration-700"></div>
+    <div class="absolute inset-0 z-10 arch-grid opacity-70"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      
+      <!-- Brand Signature Badge -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel mb-7">
+        <span class="w-2 h-2 rounded-full bg-champagne"></span>
+        <span class="text-xs sm:text-sm font-medium tracking-[0.22em] uppercase text-champagneLight">
+          Salón Diana &bull; Av. Cuauhtémoc 150
+        </span>
+      </div>
+
+      <!-- Main Editorial Headline -->
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.08] text-alabaster max-w-5xl mx-auto mb-6">
+        Experiencias Irrepetibles <br class="hidden sm:inline" />
+        con <span class="italic text-gold-gradient font-bold">hospitalidad de excelencia</span>.
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-base sm:text-xl text-zinc-200 max-w-3xl mx-auto leading-relaxed font-light mb-8">
+        Desde recepciones íntimas de <strong class="text-champagneLight font-semibold">100 invitados</strong> hasta grandes galas de <strong class="text-champagneLight font-semibold">900 personas</strong>. Combinamos alta gastronomía de autor, pista iluminada y el acompañamiento personal del <strong class="text-alabaster font-semibold">Lic. Ángel Panales</strong> de principio a fin.
+      </p>
+
+      <!-- Key Value Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 mb-10 text-xs sm:text-sm">
+        <span class="px-4 py-2 rounded-xl bg-forestBrand/40 border border-champagne/30 text-alabaster flex items-center gap-2">
+          <i data-lucide="users" class="w-4 h-4 text-champagne"></i>
+          <span>Aforo 100 a 900 Personas</span>
+        </span>
+        <span class="px-4 py-2 rounded-xl bg-forestBrand/40 border border-champagne/30 text-alabaster flex items-center gap-2">
+          <i data-lucide="utensils" class="w-4 h-4 text-champagne"></i>
+          <span>Excelencia Gastronómica</span>
+        </span>
+        <span class="px-4 py-2 rounded-xl bg-forestBrand/40 border border-champagne/30 text-alabaster flex items-center gap-2">
+          <i data-lucide="car" class="w-4 h-4 text-champagne"></i>
+          <span>Estacionamiento & Valet Parking</span>
+        </span>
+      </div>
+
+      <!-- Primary Conversion CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+        <a href="#contacto" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gold-gradient text-obsidian font-bold text-base shadow-xl shadow-champagne/25 hover:scale-[1.02] transition flex items-center justify-center gap-2.5">
+          <span>Agendar Recorrido Privado</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+        <button onclick="openWhatsAppDirect()" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-panel hover:border-emerald-400/70 text-alabaster font-semibold text-base transition flex items-center justify-center gap-2.5">
+          <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
+          <span>Escribir por WhatsApp</span>
+        </button>
+      </div>
+
+      <!-- Interactive Lighting Mood Switcher -->
+      <div class="max-w-md mx-auto glass-panel rounded-2xl p-3">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-zinc-300 mb-2">Explora la atmósfera luminosa de Salón Diana</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setHeroMood('emerald', this)" class="mood-btn py-2 px-3 rounded-xl text-xs font-semibold bg-champagne text-obsidian transition">
+            Esmeralda Diana
+          </button>
+          <button onclick="setHeroMood('gold', this)" class="mood-btn py-2 px-3 rounded-xl text-xs font-medium bg-white/5 text-zinc-300 hover:bg-white/10 transition">
+            Gala Dorada
+          </button>
+          <button onclick="setHeroMood('royal', this)" class="mood-btn py-2 px-3 rounded-xl text-xs font-medium bg-white/5 text-zinc-300 hover:bg-white/10 transition">
+            Noche Imperial
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: VALUE PROPOSITION & GASTRONOMIC EXCELLENCE ==================== -->
+  <section id="experiencia" class="py-24 px-4 sm:px-6 lg:px-8 relative border-t border-champagne/15">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Narrative -->
+        <div class="lg:col-span-6 reveal">
+          <span class="text-xs font-bold tracking-[0.25em] uppercase text-champagne block mb-3">
+            El Sello Salón Diana
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-alabaster leading-tight mb-6">
+            La mejor atención personalizada y alta gastronomía en un solo escenario.
+          </h2>
+          <p class="text-zinc-300 text-base sm:text-lg leading-relaxed mb-6">
+            Sabemos que detrás de cada celebración hay meses de ilusión. En <strong class="text-champagneLight">Salón Diana</strong> no dejamos ningún detalle al azar: fusionamos un servicio humano cálido, cercano y resolutivo con una propuesta culinaria diseñada para conquistar a cada uno de tus invitados.
+          </p>
+          <p class="text-zinc-400 text-base leading-relaxed mb-8">
+            Desde el primer contacto hasta el último minuto de tu evento, contarás con el respaldo y presencia directa del <strong class="text-alabaster">Lic. Ángel Panales</strong>, garantizando que tú y tu familia disfruten como verdaderos invitados de honor.
+          </p>
+
+          <!-- 3 Signature Pillars -->
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-emeraldDeep border border-champagne/20">
+              <i data-lucide="heart-handshake" class="w-6 h-6 text-champagne mb-2.5"></i>
+              <h3 class="font-semibold text-alabaster text-sm mb-1">Atención Inigualable</h3>
+              <p class="text-xs text-zinc-400">Trato cálido, directo y acompañamiento personal de principio a fin.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emeraldDeep border border-champagne/20">
+              <i data-lucide="chef-hat" class="w-6 h-6 text-champagne mb-2.5"></i>
+              <h3 class="font-semibold text-alabaster text-sm mb-1">Alta Gastronomía</h3>
+              <p class="text-xs text-zinc-400">Menús por tiempos, degustaciones previas y presentación impecable.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emeraldDeep border border-champagne/20">
+              <i data-lucide="shield-check" class="w-6 h-6 text-champagne mb-2.5"></i>
+              <h3 class="font-semibold text-alabaster text-sm mb-1">Comodidad Total</h3>
+              <p class="text-xs text-zinc-400">Salón monumental con pista iluminada, estacionamiento y valet parking.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Architectural Showcase Card -->
+        <div class="lg:col-span-6 reveal">
+          <div class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-forestBrand/40 blur-3xl"></div>
+            
+            <div class="flex items-center justify-between border-b border-white/10 pb-5 mb-6">
+              <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-champagne">Infraestructura & Hospitalidad</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-alabaster">¿Qué hace único a Salón Diana?</h3>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-forestBrand border border-champagne/40 flex items-center justify-center text-champagneLight">
+                <i data-lucide="crown" class="w-6 h-6"></i>
+              </div>
+            </div>
+
+            <ul class="space-y-5">
+              <li class="flex items-start gap-4">
+                <div class="w-7 h-7 rounded-full bg-forestBrand text-champagneLight border border-champagne/30 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-alabaster text-base">Versatilidad Arquitectónica (100 a 900 Invitados)</h4>
+                  <p class="text-sm text-zinc-400">Espacio adaptable tanto en montaje de banquete formal como en formato cóctel, manteniendo siempre amplitud y elegancia.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <div class="w-7 h-7 rounded-full bg-forestBrand text-champagneLight border border-champagne/30 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-alabaster text-base">Pista de Baile Iluminada & Producción Escénica</h4>
+                  <p class="text-sm text-zinc-400">Iluminación robótica y arquitectónica, pantallas LED, efectos especiales, DJ, mariachi y grupos musicales en vivo.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <div class="w-7 h-7 rounded-full bg-forestBrand text-champagneLight border border-champagne/30 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-alabaster text-base">Estacionamiento & Valet Parking</h4>
+                  <p class="text-sm text-zinc-400">Recepción ágil y segura en <strong class="text-zinc-200">Av. Cuauhtémoc 150</strong> para total tranquilidad de todos tus asistentes.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <div class="w-7 h-7 rounded-full bg-forestBrand text-champagneLight border border-champagne/30 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-alabaster text-base">Degustaciones Previas & Menús de Autor</h4>
+                  <p class="text-sm text-zinc-400">Conoce y saborea la calidad de nuestra cocina antes de tu evento para personalizar cada tiempo.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <span class="text-xs text-zinc-300 italic">"Tú solo disfruta; nosotros nos encargamos de todo."</span>
+              <a href="#contacto" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm transition text-center hover:brightness-110">
+                Consultar Fecha
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: EVENT PORTFOLIO & INTERACTIVE CAPACITY SIMULATOR ==================== -->
+  <section id="eventos-aforo" class="py-24 px-4 sm:px-6 lg:px-8 bg-emeraldDeep/75 border-t border-champagne/15 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-champagne block mb-3">
+          Celebraciones a la Medida
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-alabaster mb-4">
+          Cada Evento Tiene Su Propia Magia
+        </h2>
+        <p class="text-zinc-300 text-base sm:text-lg">
+          Diseñamos la atmósfera, el montaje y el ritmo perfecto para cualquier celebración social o empresarial.
+        </p>
+      </div>
+
+      <!-- 6 Event Types Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-16 reveal">
+        <div class="glass-panel glass-card-hover rounded-2xl p-6 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-forestBrand text-champagneLight border border-champagne/30 flex items-center justify-center shrink-0">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-alabaster">Bodas</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Ceremonias civiles, recepciones imperiales, vals en pista iluminada y banquetes inolvidables.</p>
+          </div>
+        </div>
+
+        <div class="glass-panel glass-card-hover rounded-2xl p-6 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-forestBrand text-champagneLight border border-champagne/30 flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-alabaster">XV Años</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Producción escénica con pantallas LED, efectos especiales, coreografías, DJ y show en vivo.</p>
+          </div>
+        </div>
+
+        <div class="glass-panel glass-card-hover rounded-2xl p-6 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-forestBrand text-champagneLight border border-champagne/30 flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-alabaster">Graduaciones</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Gran capacidad hasta 900 invitados, cena de gala, mariachi, grupo musical y tornaboda.</p>
+          </div>
+        </div>
+
+        <div class="glass-panel glass-card-hover rounded-2xl p-6 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-forestBrand text-champagneLight border border-champagne/30 flex items-center justify-center shrink-0">
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-alabaster">Galas Corporativas</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Cenas de fin de año, convenciones, lanzamientos y premiaciones con audio e iluminación profesional.</p>
+          </div>
+        </div>
+
+        <div class="glass-panel glass-card-hover rounded-2xl p-6 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-forestBrand text-champagneLight border border-champagne/30 flex items-center justify-center shrink-0">
+            <i data-lucide="wine" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-alabaster">Aniversarios</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Bodas de plata, oro y celebraciones familiares con servicio cálido y alta cocina.</p>
+          </div>
+        </div>
+
+        <div class="glass-panel glass-card-hover rounded-2xl p-6 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-xl bg-forestBrand text-champagneLight border border-champagne/30 flex items-center justify-center shrink-0">
+            <i data-lucide="star" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-alabaster">Eventos Privados</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Cumpleaños exclusivos, cocteles y recepciones sociales personalizadas al 100%.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Capacity & Layout Configurator (100 to 900 guests - Zero prices, pure CTA conversion) -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-champagne/35 reveal">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forestBrand text-champagneLight text-xs font-semibold uppercase tracking-wider mb-2">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                <span>Configurador de Espacio</span>
+              </span>
+              <h3 class="font-serif text-2xl sm:text-4xl font-semibold text-alabaster">
+                Visualiza tu evento de 100 a 900 invitados
+              </h3>
+              <p class="text-sm text-zinc-300 mt-1">
+                Desliza el número estimado de asistentes y elige el estilo de montaje para conocer cómo preparamos Salón Diana para ti.
+              </p>
+            </div>
+
+            <!-- Slider Control -->
+            <div class="p-5 rounded-2xl bg-obsidian/70 border border-white/10 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Invitados Estimados:</span>
+                <span class="font-serif text-3xl sm:text-4xl font-bold text-champagneLight">
+                  <span id="guestCountDisplay">300</span> <span class="text-base font-sans font-normal text-zinc-400">personas</span>
+                </span>
+              </div>
+              <input 
+                type="range" 
+                id="guestRangeSlider" 
+                min="100" 
+                max="900" 
+                step="25" 
+                value="300" 
+                oninput="updateCapacitySimulator()" 
+                class="diana-slider"
+              />
+              <div class="flex justify-between text-[11px] text-zinc-500 font-medium">
+                <span>100 (Íntimo)</span>
+                <span>450 (Gran Gala)</span>
+                <span>900 (Magno Evento)</span>
+              </div>
+            </div>
+
+            <!-- Layout Format Toggle -->
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Formato:</span>
+              <button type="button" onclick="setLayoutFormat('banquete', this)" class="layout-fmt-btn px-4 py-2 rounded-xl text-xs font-bold bg-champagne text-obsidian transition">
+                Montaje Banquete Formal
+              </button>
+              <button type="button" onclick="setLayoutFormat('coctel', this)" class="layout-fmt-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-zinc-300 border border-white/15 hover:border-champagne/40 transition">
+                Recepción Tipo Cóctel
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Recommendation Summary -->
+          <div class="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-forest-gradient border border-champagne/40 space-y-5 shadow-xl">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+              <span class="text-xs uppercase tracking-[0.2em] text-champagneLight font-bold">Configuración Sugerida</span>
+              <i data-lucide="sparkles" class="w-5 h-5 text-champagneLight"></i>
+            </div>
+            <h4 id="simTitle" class="font-serif text-2xl font-bold text-white">
+              Gala Imperial en Salón Principal
+            </h4>
+            <p id="simDesc" class="text-sm text-emerald-50/90 leading-relaxed">
+              Distribución equilibrada con mesas redondas o imperiales, amplia pista central iluminada, escenario para grupo musical en vivo y servicio sincronizado de meseros.
+            </p>
+            <div class="space-y-2 text-xs text-emerald-100">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-champagneLight shrink-0"></i>
+                <span>Incluye estacionamiento y servicio de valet parking</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-champagneLight shrink-0"></i>
+                <span>Atención directa del Lic. Ángel Panales durante todo el evento</span>
+              </div>
+            </div>
+            <button onclick="transferSimulatorToForm()" class="w-full py-3.5 px-5 rounded-xl bg-alabaster hover:bg-white text-forestBrand font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg">
+              <span>Reservar Visita para este Aforo</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: 360° SERVICES ECOSYSTEM ==================== -->
+  <section id="todo-incluido" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-champagne/15 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-champagne block mb-3">
+          Ecosistema Integral
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-alabaster mb-4">
+          Todo lo que Resolvemos por Ti
+        </h2>
+        <p class="text-zinc-300 text-base sm:text-lg">
+          Explora cada área de nuestra producción para descubrir cómo hacemos realidad un evento sin preocupaciones.
+        </p>
+      </div>
+
+      <!-- 3 Service Category Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 reveal">
+        <button onclick="selectPillar(0)" id="pillarTab0" class="pillar-tab p-5 rounded-2xl border border-champagne bg-forestBrand/35 text-left transition">
+          <div class="flex items-center gap-3 mb-2">
+            <i data-lucide="utensils" class="w-6 h-6 text-champagne"></i>
+            <h3 class="font-semibold text-alabaster text-base">Gastronomía y Bebidas</h3>
+          </div>
+          <p class="text-xs text-zinc-300">Menús por tiempos, degustaciones previas, mixología, barra libre y tornaboda.</p>
+        </button>
+
+        <button onclick="selectPillar(1)" id="pillarTab1" class="pillar-tab p-5 rounded-2xl border border-white/10 bg-emeraldDeep/70 hover:border-champagne/40 text-left transition">
+          <div class="flex items-center gap-3 mb-2">
+            <i data-lucide="music" class="w-6 h-6 text-champagne"></i>
+            <h3 class="font-semibold text-alabaster text-base">Producción Escénica & Música</h3>
+          </div>
+          <p class="text-xs text-zinc-300">Audio, DJ, iluminación robótica, pantallas LED, efectos, mariachi y grupo en vivo.</p>
+        </button>
+
+        <button onclick="selectPillar(2)" id="pillarTab2" class="pillar-tab p-5 rounded-2xl border border-white/10 bg-emeraldDeep/70 hover:border-champagne/40 text-left transition">
+          <div class="flex items-center gap-3 mb-2">
+            <i data-lucide="flower-2" class="w-6 h-6 text-champagne"></i>
+            <h3 class="font-semibold text-alabaster text-base">Diseño y Protocolo</h3>
+          </div>
+          <p class="text-xs text-zinc-300">Mobiliario de lujo, decoración floral, coordinación minuto a minuto y seguridad.</p>
+        </button>
+      </div>
+
+      <!-- Dynamic Pillar Display -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center reveal">
+        <div class="lg:col-span-7 space-y-5">
+          <span id="pillarBadge" class="inline-block px-3.5 py-1 rounded-full bg-forestBrand text-champagneLight border border-champagne/30 text-xs font-semibold uppercase tracking-wider">
+            01 &bull; Excelencia Culinaria
+          </span>
+          <h3 id="pillarTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-alabaster">
+            Gastronomía de Autor, Mixología & Tornaboda
+          </h3>
+          <p id="pillarDesc" class="text-zinc-300 text-base leading-relaxed">
+            Nuestra cocina es uno de los mayores orgullos de Salón Diana. Diseñamos menús por tiempos con ingredientes de primera calidad, acompañados de degustaciones previas para que elijas con total seguridad cada sabor de tu celebración.
+          </p>
+          <div id="pillarFeatures" class="grid sm:grid-cols-2 gap-3 pt-2">
+            <!-- Populated by JS -->
+          </div>
+          <div class="pt-4">
+            <a href="#contacto" class="inline-flex items-center gap-2 text-champagneLight hover:text-champagne font-semibold text-sm group">
+              <span>Solicitar asesoría personalizada sobre este servicio</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden border border-champagne/30 aspect-[4/3]">
+            <img 
+              id="pillarImg" 
+              src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1000&q=85" 
+              onerror="this.src='https://placehold.co/800x600/0B1910/D4AF37?text=Salon+Diana+Servicios'"
+              alt="Servicios integrales Salón Diana" 
+              class="w-full h-full object-cover transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-alabaster">
+              <span class="font-medium">Salón Diana &bull; Todo Incluido</span>
+              <span class="px-2.5 py-1 rounded-lg bg-forestBrand/90 border border-champagne/40 text-champagneLight">100% Personalizable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: MULTIMEDIA GALLERY (PHOTOS & VIDEOS) ==================== -->
+  <section id="galeria" class="py-24 px-4 sm:px-6 lg:px-8 bg-emeraldDeep/60 border-t border-champagne/15">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="text-xs font-bold tracking-[0.25em] uppercase text-champagne block mb-3">
+            Escenarios & Momentos Reales
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-alabaster">
+            Galería Visual de Salón Diana
+          </h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterGallery('all', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-champagne text-obsidian transition">
+            Todos
+          </button>
+          <button onclick="filterGallery('espacios', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian/70 text-zinc-300 border border-white/15 hover:border-champagne/40 transition">
+            Salón & Pista
+          </button>
+          <button onclick="filterGallery('gastronomia', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian/70 text-zinc-300 border border-white/15 hover:border-champagne/40 transition">
+            Banquetes
+          </button>
+          <button onclick="filterGallery('produccion', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian/70 text-zinc-300 border border-white/15 hover:border-champagne/40 transition">
+            Show & Música
+          </button>
+          <button onclick="filterGallery('video', this)" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-obsidian/70 text-zinc-300 border border-white/15 hover:border-champagne/40 transition flex items-center gap-1.5">
+            <i data-lucide="play-circle" class="w-4 h-4 text-champagne"></i>
+            <span>Videos</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Quick Upload Bar (Only visible when logged in as Admin) -->
+      <div id="galleryAdminBar" class="hidden mb-8 p-4 rounded-2xl bg-forestBrand/40 border border-champagne/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <i data-lucide="image-plus" class="w-6 h-6 text-champagne"></i>
+          <p class="text-sm text-alabaster">
+            <strong>Modo Administrador:</strong> Sube nuevas fotos de montajes, platillos o videos de eventos reales.
+          </p>
+        </div>
+        <button onclick="openAdminStudio('upload')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs uppercase tracking-wider">
+          + Subir Fotos / Videos
+        </button>
+      </div>
+
+      <!-- Dynamic Gallery Grid -->
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: PERSONALIZED DIRECTION (LIC. ÁNGEL PANALES) & SOCIAL PROOF ==================== -->
+  <section id="anfitrion" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-champagne/15 relative overflow-hidden">
+    <div class="absolute inset-0 arch-grid opacity-50"></div>
+    <div class="max-w-7xl mx-auto relative z-10 space-y-20">
+      
+      <!-- Featured Host Card: Lic. Ángel Panales -->
+      <div class="glass-panel rounded-3xl p-8 sm:p-12 border border-champagne/35 reveal">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-4 flex flex-col items-center text-center">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-forest-gradient border-2 border-champagne flex items-center justify-center shadow-2xl shadow-forestBrand/50 mb-4">
+              <span class="font-display text-4xl sm:text-5xl font-bold text-champagneLight">AP</span>
+            </div>
+            <span class="px-3.5 py-1 rounded-full bg-champagne/20 text-champagneLight text-xs font-semibold uppercase tracking-wider">
+              Dirección & Atención Directa
+            </span>
+            <h3 class="font-serif text-3xl font-bold text-alabaster mt-3">Lic. Ángel Panales</h3>
+            <p class="text-xs uppercase tracking-[0.2em] text-champagne mt-1">Anfitrión Principal de Salón Diana</p>
+          </div>
+
+          <div class="lg:col-span-8 space-y-5">
+            <span class="text-xs font-bold tracking-[0.25em] uppercase text-champagne block">
+              El Rostro Humano detrás de tu Evento
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-alabaster leading-tight">
+              "Nuestro compromiso es acompañarte de principio a fin para que vivas tu celebración con absoluta tranquilidad."
+            </h2>
+            <p class="text-zinc-300 text-base leading-relaxed">
+              En <strong class="text-champagneLight">Salón Diana</strong> creemos que el verdadero lujo está en el trato humano. El <strong class="text-alabaster">Lic. Ángel Panales</strong> supervisa personalmente cada etapa de tu evento —desde tu primera visita a nuestras instalaciones en Av. Cuauhtémoc 150 y la degustación de tu menú, hasta la coordinación final en el salón— asegurando que tú y tus invitados reciban una atención cálida, puntual y memorable.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="openWhatsAppDirect('Hola Lic. Ángel Panales, me gustaría agendar una cita en Salón Diana para platicar sobre mi evento.')" class="px-6 py-3.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm hover:brightness-110 transition flex items-center gap-2">
+                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                <span>Agendar Cita con el Lic. Ángel Panales</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials / Social Proof -->
+      <div class="reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold tracking-[0.25em] uppercase text-champagne block mb-2">
+              Experiencias Reales
+            </span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-alabaster">
+              Lo que dicen nuestros invitados y anfitriones
+            </h3>
+          </div>
+          <a id="googleReviewsLink" href="https://share.google/vjGKLNdT0eqtDllNt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-champagne/30 text-champagneLight text-xs font-semibold transition">
+            <i data-lucide="map-pin" class="w-4 h-4 text-champagne"></i>
+            <span>Ver Ubicación y Reseñas en Google</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="glass-panel rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-1 text-champagne">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed italic">
+              "La atención del Lic. Ángel Panales fue extraordinaria desde el primer día. El banquete estuvo delicioso, la pista iluminada lució espectacular y nuestros 400 invitados quedaron fascinados."
+            </p>
+            <div class="pt-3 border-t border-white/10">
+              <p class="text-sm font-bold text-alabaster">Mariana & Alejandro R.</p>
+              <p class="text-xs text-champagne">Boda en Salón Diana</p>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-1 text-champagne">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed italic">
+              "Celebramos los XV años de mi hija con mariachi, grupo en vivo y pantallas LED. Todo estuvo perfectamente coordinado minuto a minuto y el valet parking fue súper rápido."
+            </p>
+            <div class="pt-3 border-t border-white/10">
+              <p class="text-sm font-bold text-alabaster">Familia Mendoza Torres</p>
+              <p class="text-xs text-champagne">XV Años &bull; 350 Invitados</p>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-1 text-champagne">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed italic">
+              "Realizamos nuestra gala anual para 750 asistentes en Av. Cuauhtémoc 150. La amplitud del salón, la calidad de la comida y la atención personalizada superaron cualquier expectativa."
+            </p>
+            <div class="pt-3 border-t border-white/10">
+              <p class="text-sm font-bold text-alabaster">Dirección Corporativa Grupo V.</p>
+              <p class="text-xs text-champagne">Gala Empresarial</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: LOCATION & HIGH-CONVERSION CONTACT CTAs ==================== -->
+  <section id="contacto" class="py-24 px-4 sm:px-6 lg:px-8 bg-emeraldDeep/80 border-t border-champagne/15 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Column: Direct Channels & Location -->
+        <div class="lg:col-span-5 space-y-7 reveal">
+          <div>
+            <span class="text-xs font-bold tracking-[0.25em] uppercase text-champagne block mb-3">
+              Contacto Directo & Ubicación
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-alabaster leading-tight mb-4">
+              Agenda tu visita a Salón Diana
+            </h2>
+            <p class="text-zinc-300 text-base leading-relaxed">
+              Queremos conocer tus ideas, mostrarte nuestras instalaciones en <strong class="text-champagneLight">Av. Cuauhtémoc 150</strong> y diseñar juntos una experiencia irrepetible a tu medida.
+            </p>
+          </div>
+
+          <!-- Location Card with Official Google Maps Link -->
+          <div class="p-5 rounded-2xl bg-forestBrand/35 border border-champagne/35 space-y-3">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-champagne/20 text-champagne flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-wider text-champagne font-semibold block">Nuestra Sede</span>
+                <span id="displayAddress" class="text-base sm:text-lg font-bold text-alabaster block">Av. Cuauhtémoc 150</span>
+                <span class="text-xs text-zinc-300 block mt-0.5">Cuenta con estacionamiento y servicio de valet parking.</span>
+              </div>
+            </div>
+            <a id="mapsDirectLink" href="https://share.google/vjGKLNdT0eqtDllNt" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-obsidian/80 hover:bg-obsidian border border-champagne/30 text-champagneLight font-semibold text-xs flex items-center justify-center gap-2 transition">
+              <i data-lucide="navigation" class="w-4 h-4 text-champagne"></i>
+              <span>Abrir Ubicación Exacta en Google Maps</span>
+            </a>
+          </div>
+
+          <!-- Direct Action Channels (WhatsApp, Call, Email) -->
+          <div class="space-y-3.5">
+            <!-- WhatsApp -->
+            <button onclick="openWhatsAppDirect()" class="w-full p-4 sm:p-5 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 hover:border-emerald-400 transition flex items-center justify-between text-left group">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="message-circle" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-semibold block">Atención Inmediata</span>
+                  <span class="text-base font-bold text-alabaster block">Escríbenos por WhatsApp</span>
+                  <span id="displayWhatsapp" class="text-xs text-zinc-400">+52 55 1234 5678</span>
+                </div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-5 h-5 text-emerald-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition"></i>
+            </button>
+
+            <!-- Phone Call -->
+            <div class="p-4 sm:p-5 rounded-2xl glass-panel flex items-center justify-between gap-3">
+              <a id="phoneHref" href="tel:+525512345678" class="flex items-center gap-4 flex-1">
+                <div class="w-11 h-11 rounded-xl bg-champagne/15 text-champagne flex items-center justify-center shrink-0">
+                  <i data-lucide="phone-call" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-champagne font-semibold block">Línea Directa</span>
+                  <span class="text-base font-bold text-alabaster block">Llámanos Ahora</span>
+                  <span id="displayPhone" class="text-xs text-zinc-400">+52 55 1234 5678</span>
+                </div>
+              </a>
+              <button onclick="copyContactValue('phone')" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs flex items-center gap-1.5" title="Copiar número">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">Copiar</span>
+              </button>
+            </div>
+
+            <!-- Email -->
+            <div class="p-4 sm:p-5 rounded-2xl glass-panel flex items-center justify-between gap-3">
+              <a id="emailHref" href="mailto:contacto@salondiana.com" class="flex items-center gap-4 flex-1 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-champagne/15 text-champagne flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div class="truncate">
+                  <span class="text-[11px] uppercase tracking-wider text-champagne font-semibold block">Correo Oficial</span>
+                  <span class="text-base font-bold text-alabaster block">Envíanos un Correo</span>
+                  <span id="displayEmail" class="text-xs text-zinc-400 truncate block">contacto@salondiana.com</span>
+                </div>
+              </a>
+              <button onclick="copyContactValue('email')" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs flex items-center gap-1.5 shrink-0" title="Copiar correo">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">Copiar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Social Media Links Bar (Editable from Admin Panel) -->
+          <div id="socialLinksBar" class="pt-2 flex flex-wrap items-center gap-3">
+            <a id="socialInstagramLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-forestBrand/50 border border-white/15 text-zinc-200 text-xs font-medium flex items-center gap-2 transition">
+              <i data-lucide="instagram" class="w-4 h-4 text-champagne"></i>
+              <span>Instagram</span>
+            </a>
+            <a id="socialFacebookLink" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-forestBrand/50 border border-white/15 text-zinc-200 text-xs font-medium flex items-center gap-2 transition">
+              <i data-lucide="facebook" class="w-4 h-4 text-champagne"></i>
+              <span>Facebook</span>
+            </a>
+            <a id="socialTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-forestBrand/50 border border-white/15 text-zinc-200 text-xs font-medium flex items-center gap-2 transition">
+              <i data-lucide="video" class="w-4 h-4 text-champagne"></i>
+              <span>TikTok</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Lead Capture Form (Qualification + Direct Action) -->
+        <div class="lg:col-span-7 reveal">
+          <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-champagne/35 shadow-2xl">
+            <div class="mb-7">
+              <span class="text-xs uppercase tracking-[0.2em] text-champagne font-semibold">Atención Personalizada</span>
+              <h3 class="font-serif text-2xl sm:text-4xl font-semibold text-alabaster mt-1">
+                Déjanos tus datos y diseñemos tu evento
+              </h3>
+              <p class="text-sm text-zinc-300 mt-2">
+                Completa este breve formulario y el equipo del <strong class="text-champagneLight">Lic. Ángel Panales</strong> te contactará por el medio que prefieras.
+              </p>
+            </div>
+
+            <form id="leadCaptureForm" onsubmit="handleLeadSubmit(event)" class="space-y-5">
+              <!-- Event Type Chips -->
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2.5">
+                  1. Tipo de Evento *
+                </label>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="eventTypeGroup">
+                  <button type="button" onclick="selectEventType('Boda', this)" class="event-chip py-2.5 px-3 rounded-xl border border-champagne bg-forestBrand/50 text-champagneLight text-xs sm:text-sm font-semibold transition">
+                    Boda
+                  </button>
+                  <button type="button" onclick="selectEventType('XV Años', this)" class="event-chip py-2.5 px-3 rounded-xl border border-white/15 bg-obsidian/60 text-zinc-300 hover:border-champagne/40 text-xs sm:text-sm font-medium transition">
+                    XV Años
+                  </button>
+                  <button type="button" onclick="selectEventType('Graduación', this)" class="event-chip py-2.5 px-3 rounded-xl border border-white/15 bg-obsidian/60 text-zinc-300 hover:border-champagne/40 text-xs sm:text-sm font-medium transition">
+                    Graduación
+                  </button>
+                  <button type="button" onclick="selectEventType('Gala Corporativa', this)" class="event-chip py-2.5 px-3 rounded-xl border border-white/15 bg-obsidian/60 text-zinc-300 hover:border-champagne/40 text-xs sm:text-sm font-medium transition">
+                    Gala Corporativa
+                  </button>
+                  <button type="button" onclick="selectEventType('Aniversario', this)" class="event-chip py-2.5 px-3 rounded-xl border border-white/15 bg-obsidian/60 text-zinc-300 hover:border-champagne/40 text-xs sm:text-sm font-medium transition">
+                    Aniversario
+                  </button>
+                  <button type="button" onclick="selectEventType('Evento Privado', this)" class="event-chip py-2.5 px-3 rounded-xl border border-white/15 bg-obsidian/60 text-zinc-300 hover:border-champagne/40 text-xs sm:text-sm font-medium transition">
+                    Evento Privado
+                  </button>
+                </div>
+                <input type="hidden" id="selectedEventType" value="Boda" />
+              </div>
+
+              <!-- Name & Phone -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="leadName" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+                    Nombre Completo *
+                  </label>
+                  <input 
+                    type="text" 
+                    id="leadName" 
+                    required 
+                    placeholder="Tu nombre y apellido"
+                    class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm placeholder-zinc-500"
+                  />
+                </div>
+                <div>
+                  <label for="leadPhone" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+                    Teléfono / WhatsApp *
+                  </label>
+                  <input 
+                    type="tel" 
+                    id="leadPhone" 
+                    required 
+                    placeholder="Ej. 55 1234 5678"
+                    class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm placeholder-zinc-500"
+                  />
+                </div>
+              </div>
+
+              <!-- Email & Tentative Date -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="leadEmail" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+                    Correo Electrónico *
+                  </label>
+                  <input 
+                    type="email" 
+                    id="leadEmail" 
+                    required 
+                    placeholder="tu.correo@ejemplo.com"
+                    class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm placeholder-zinc-500"
+                  />
+                </div>
+                <div>
+                  <label for="leadDate" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+                    Fecha Tentativa o Mes
+                  </label>
+                  <input 
+                    type="text" 
+                    id="leadDate" 
+                    placeholder="Ej. Diciembre 2026"
+                    class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm placeholder-zinc-500"
+                  />
+                </div>
+              </div>
+
+              <!-- Estimated Guest Count -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="leadGuests" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+                    Número Aproximado de Invitados
+                  </label>
+                  <select id="leadGuests" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm">
+                    <option value="100 - 200 invitados">100 - 200 invitados</option>
+                    <option value="200 - 350 invitados" selected>200 - 350 invitados</option>
+                    <option value="350 - 500 invitados">350 - 500 invitados</option>
+                    <option value="500 - 700 invitados">500 - 700 invitados</option>
+                    <option value="700 - 900 invitados">700 - 900 invitados</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="leadFormat" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+                    Tipo de Montaje Preferido
+                  </label>
+                  <select id="leadFormat" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm">
+                    <option value="Montaje Banquete Formal">Montaje Banquete Formal</option>
+                    <option value="Recepción Tipo Cóctel">Recepción Tipo Cóctel</option>
+                    <option value="Mixto / Por definir en visita">Mixto / Por definir en visita</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="leadNotes" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+                  Detalles especiales o horario ideal para llamarte (opcional)
+                </label>
+                <textarea 
+                  id="leadNotes" 
+                  rows="2" 
+                  placeholder="Cuéntanos si te gustaría degustación previa, mariachi, grupo musical o agendar recorrido..."
+                  class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm placeholder-zinc-500"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gold-gradient text-obsidian font-bold text-sm sm:text-base shadow-xl shadow-champagne/25 hover:brightness-110 transition flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Solicitar Atención Personalizada</span>
+              </button>
+            </form>
+
+            <!-- Post-Submission Success State -->
+            <div id="leadSuccessBox" class="hidden mt-6 p-6 rounded-2xl bg-forestBrand/40 border border-champagne/50 space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-champagne/20 text-champagne flex items-center justify-center shrink-0">
+                  <i data-lucide="check-circle" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h4 class="font-serif text-2xl font-semibold text-alabaster">¡Tus datos han sido recibidos!</h4>
+                  <p class="text-sm text-zinc-200 mt-1">
+                    Gracias por contactar a <strong class="text-champagneLight">Salón Diana</strong>. El equipo del <strong class="text-alabaster">Lic. Ángel Panales</strong> revisará tu solicitud para atenderte personalmente. Si deseas iniciar chat directo ahora:
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button id="postSubmitWhatsappBtn" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center gap-2 transition">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Continuar en WhatsApp Ahora</span>
+                </button>
+                <button onclick="resetLeadForm()" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-zinc-200 text-xs font-medium transition">
+                  Enviar otra solicitud
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-obsidian border-t border-champagne/15 pt-16 pb-28 sm:pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-alabaster border border-champagne flex items-center justify-center text-forestBrand font-display font-bold">
+              SD
+            </div>
+            <div>
+              <span class="block font-display text-xl font-bold tracking-[0.2em] text-alabaster">SALÓN DIANA</span>
+              <span class="block text-[10px] uppercase tracking-[0.25em] text-champagne">Experiencias Irrepetibles</span>
+            </div>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed max-w-md">
+            Excelencia gastronómica, arquitectura monumental para 100 a 900 invitados y la mejor atención personalizada bajo la dirección del Lic. Ángel Panales.
+          </p>
+          <p class="text-xs text-zinc-300 flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-champagne"></i>
+            <span id="footerAddress">Av. Cuauhtémoc 150 &bull; Estacionamiento & Valet Parking</span>
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-alabaster">Explorar</h4>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            <li><a href="#inicio" class="hover:text-champagneLight transition">Inicio</a></li>
+            <li><a href="#experiencia" class="hover:text-champagneLight transition">Nuestra Esencia</a></li>
+            <li><a href="#eventos-aforo" class="hover:text-champagneLight transition">Eventos & Aforo (100–900)</a></li>
+            <li><a href="#todo-incluido" class="hover:text-champagneLight transition">Servicios 360°</a></li>
+            <li><a href="#galeria" class="hover:text-champagneLight transition">Galería & Videos</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-alabaster">Atención Directa</h4>
+          <p class="text-sm text-zinc-400">Comunícate hoy mismo y agenda tu recorrido privado por nuestras instalaciones.</p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button onclick="openWhatsAppDirect()" class="px-4 py-2.5 rounded-xl bg-emerald-600/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold hover:bg-emerald-600/35 transition">
+              WhatsApp
+            </button>
+            <a id="footerPhoneBtn" href="tel:+525512345678" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-zinc-200 text-xs font-semibold hover:border-champagne/40 transition">
+              Llamar
+            </a>
+            <a id="footerEmailBtn" href="mailto:contacto@salondiana.com" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-zinc-200 text-xs font-semibold hover:border-champagne/40 transition">
+              Correo
+            </a>
+            <a id="footerMapsBtn" href="https://share.google/vjGKLNdT0eqtDllNt" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-forestBrand/40 border border-champagne/30 text-champagneLight text-xs font-semibold hover:bg-forestBrand/60 transition">
+              Google Maps
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>&copy; 2026 Salón Diana — Experiencias Irrepetibles. Todos los derechos reservados.</p>
+        <button onclick="handleAdminTrigger()" class="text-zinc-400 hover:text-champagne transition flex items-center gap-1.5">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>Acceso Administrativo</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING CONCIERGE BAR (MOBILE & DESKTOP) ==================== -->
+  <div class="fixed bottom-4 right-4 left-4 sm:left-auto z-30 flex items-center justify-center sm:justify-end pointer-events-none">
+    <div class="pointer-events-auto glass-panel rounded-2xl p-2 shadow-2xl border border-champagne/40 flex items-center gap-2">
+      <button onclick="openWhatsAppDirect()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition shadow-lg">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>WhatsApp</span>
+      </button>
+      <a id="dockPhoneBtn" href="tel:+525512345678" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-alabaster transition" title="Llamar por teléfono">
+        <i data-lucide="phone" class="w-4 h-4 text-champagne"></i>
+      </a>
+      <a href="#contacto" class="px-3.5 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs sm:text-sm transition">
+        Agendar Visita
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 1: LIGHTBOX VIEWER ==================== -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-xl flex items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="absolute top-5 right-5 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition z-10">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <div class="max-w-5xl w-full space-y-4">
+      <div id="lightboxContent" class="rounded-2xl overflow-hidden border border-champagne/35 bg-black flex items-center justify-center max-h-[75vh]"></div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-2">
+        <div>
+          <span id="lightboxCategory" class="text-xs uppercase tracking-widest text-champagne font-semibold"></span>
+          <h3 id="lightboxTitle" class="font-serif text-2xl text-alabaster font-semibold"></h3>
+          <p id="lightboxDesc" class="text-sm text-zinc-400"></p>
+        </div>
+        <a href="#contacto" onclick="closeLightbox()" class="px-5 py-3 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs uppercase tracking-wider text-center shrink-0">
+          Solicitar Información de este Montaje
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ADMIN LOGIN ==================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-obsidian/90 backdrop-blur-lg flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-8 border border-champagne/40 relative">
+      <button onclick="closeAdminLogin()" class="absolute top-4 right-4 p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-forestBrand border border-champagne/40 text-champagneLight flex items-center justify-center mb-4">
+        <i data-lucide="shield" class="w-6 h-6"></i>
+      </div>
+      <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-alabaster">Portal Administrativo</h3>
+      <p class="text-sm text-zinc-300 mt-1 mb-6">
+        Acceso exclusivo para <strong class="text-champagneLight">Salón Diana</strong> para dar seguimiento a visitantes, subir contenido multimedia y editar enlaces de contacto y redes sociales.
+      </p>
+
+      <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+            Clave de Administrador
+          </label>
+          <input 
+            type="password" 
+            id="adminPinInput" 
+            required 
+            placeholder="Ingresa la clave privada"
+            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm"
+          />
+          <p id="adminLoginError" class="hidden text-xs text-red-400 mt-2">Clave incorrecta. Verifica e intenta nuevamente.</p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
+          <span class="text-zinc-400">Clave de acceso: <strong class="text-champagneLight">DIANA2026</strong></span>
+          <button type="button" onclick="fillDemoPin()" class="text-champagne underline font-semibold hover:text-champagneLight">
+            Autocompletar
+          </button>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm hover:brightness-110 transition">
+          Ingresar al Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: ADMIN STUDIO DASHBOARD ==================== -->
+  <div id="adminStudioModal" class="hidden fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-xl overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-5xl mx-auto glass-panel rounded-3xl border border-champagne/45 overflow-hidden my-4">
+      
+      <!-- Studio Header -->
+      <div class="p-6 border-b border-white/10 bg-forest-gradient flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-obsidian/40 border border-champagne/40 text-champagneLight flex items-center justify-center">
+            <i data-lucide="sliders" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-white">Centro de Control Salón Diana</h2>
+            <p class="text-xs text-emerald-100/85">Administra prospectos, sube fotos/videos y actualiza tus datos de contacto y redes sociales.</p>
+          </div>
+        </div>
+        <button onclick="closeAdminStudio()" class="px-4 py-2 rounded-xl bg-obsidian/60 hover:bg-obsidian text-alabaster text-sm font-medium flex items-center gap-2 border border-white/15">
+          <span>Ver Página Web</span>
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Studio Tabs -->
+      <div class="flex border-b border-white/10 bg-obsidian/80 px-6 gap-6 overflow-x-auto">
+        <button onclick="switchStudioTab('leads')" id="studioTabLeads" class="studio-tab py-4 text-sm font-semibold border-b-2 border-champagne text-champagneLight whitespace-nowrap">
+          1. Seguimiento de Visitantes (<span id="tabLeadCount">2</span>)
+        </button>
+        <button onclick="switchStudioTab('upload')" id="studioTabUpload" class="studio-tab py-4 text-sm font-medium border-b-2 border-transparent text-zinc-400 hover:text-white whitespace-nowrap">
+          2. Subir Fotos y Videos
+        </button>
+        <button onclick="switchStudioTab('manage')" id="studioTabManage" class="studio-tab py-4 text-sm font-medium border-b-2 border-transparent text-zinc-400 hover:text-white whitespace-nowrap">
+          3. Galería & Logo/Portada
+        </button>
+        <button onclick="switchStudioTab('settings')" id="studioTabSettings" class="studio-tab py-4 text-sm font-medium border-b-2 border-transparent text-zinc-400 hover:text-white whitespace-nowrap">
+          4. Contacto & Redes Sociales
+        </button>
+      </div>
+
+      <!-- TAB 1: LEADS FOLLOW-UP CRM -->
+      <div id="studioPaneLeads" class="p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-alabaster">Visitantes e Interesados Captados</h3>
+            <p class="text-xs text-zinc-400">Actualiza el estatus de seguimiento de cada prospecto y contáctalo con un clic.</p>
+          </div>
+        </div>
+        <div id="adminLeadsList" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- TAB 2: UPLOAD PHOTOS & VIDEOS -->
+      <div id="studioPaneUpload" class="hidden p-6 sm:p-8 space-y-6">
+        <form id="adminUploadForm" onsubmit="handleAdminMediaUpload(event)" class="space-y-6">
+          
+          <div class="border-2 border-dashed border-champagne/40 hover:border-champagne rounded-2xl p-8 text-center bg-obsidian/60 transition cursor-pointer relative" onclick="document.getElementById('mediaFileInput').click()">
+            <input 
+              type="file" 
+              id="mediaFileInput" 
+              accept="image/*,video/*" 
+              class="hidden" 
+              onchange="previewSelectedFile(event)"
+            />
+            <div id="uploadPlaceholder">
+              <div class="w-14 h-14 rounded-2xl bg-forestBrand text-champagneLight flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+              </div>
+              <p class="text-base font-semibold text-alabaster">Selecciona una Foto o Video desde tu dispositivo</p>
+              <p class="text-xs text-zinc-400 mt-1">Formatos soportados: JPG, PNG, WEBP, MP4, MOV, WEBM</p>
+            </div>
+            <div id="uploadFilePreview" class="hidden space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">Archivo seleccionado</span>
+              <p id="selectedFileName" class="text-sm font-bold text-alabaster"></p>
+              <p class="text-xs text-champagne underline">Elegir otro archivo</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+              O pega un enlace directo de imagen/video (opcional)
+            </label>
+            <input 
+              type="url" 
+              id="mediaExternalUrl" 
+              placeholder="https://..."
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm"
+            />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+                Título del Evento o Montaje *
+              </label>
+              <input 
+                type="text" 
+                id="mediaTitle" 
+                required 
+                placeholder="Ej. Gala 600 Invitados - Montaje Imperial"
+                class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+                Categoría
+              </label>
+              <select id="mediaCategory" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm">
+                <option value="espacios">Salón Principal & Pista Iluminada</option>
+                <option value="gastronomia">Banquetes & Gastronomía</option>
+                <option value="produccion">Show, Mariachi, Grupo & Iluminación</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-2">
+              Descripción breve
+            </label>
+            <input 
+              type="text" 
+              id="mediaDesc" 
+              placeholder="Ej. Pista iluminada central, pantallas LED y servicio de banquete de 4 tiempos."
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/15 focus:border-champagne focus:outline-none text-alabaster text-sm"
+            />
+          </div>
+
+          <label class="flex items-center gap-3 p-4 rounded-xl bg-forestBrand/30 border border-champagne/30 cursor-pointer">
+            <input type="checkbox" id="setAsHeroCheck" class="w-5 h-5 accent-amber-500 rounded" />
+            <div>
+              <span class="text-sm font-semibold text-alabaster block">Fijar también como Fondo Principal de Portada</span>
+              <span class="text-xs text-zinc-300">Se mostrará inmediatamente en la pantalla inicial al entrar a Salón Diana.</span>
+            </div>
+          </label>
+
+          <button type="submit" class="w-full py-4 rounded-2xl bg-gold-gradient text-obsidian font-bold text-sm sm:text-base shadow-lg hover:brightness-110 transition">
+            Publicar en Salón Diana
+          </button>
+        </form>
+      </div>
+
+      <!-- TAB 3: MANAGE GALLERY & LOGO -->
+      <div id="studioPaneManage" class="hidden p-6 sm:p-8 space-y-6">
+        <!-- Optional Custom Logo File Uploader -->
+        <div class="p-5 rounded-2xl bg-obsidian/70 border border-champagne/25 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h4 class="font-semibold text-alabaster text-sm">Logotipo Oficial en Encabezado</h4>
+            <p class="text-xs text-zinc-400">Actualmente activo el emblema arquitectónico de Salón Diana. Puedes cargar tu archivo de logo si deseas reemplazarlo.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="file" id="logoFileInput" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)" />
+            <button type="button" onclick="document.getElementById('logoFileInput').click()" class="px-4 py-2 rounded-xl bg-forestBrand hover:bg-forestRich text-alabaster text-xs font-semibold transition">
+              Cargar Archivo de Logo
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-2xl font-semibold text-alabaster">Contenido Publicado en Galería</h3>
+          <span class="text-xs text-zinc-400">Fija cualquier foto o video como portada o elimínalo.</span>
+        </div>
+        <div id="adminMediaList" class="grid sm:grid-cols-2 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- TAB 4: CONTACT & SOCIAL LINKS CONFIGURATION -->
+      <div id="studioPaneSettings" class="hidden p-6 sm:p-8 space-y-6">
+        <div>
+          <h3 class="font-serif text-2xl font-semibold text-alabaster">Información de Contacto y Redes Sociales</h3>
+          <p class="text-xs text-zinc-400 mt-1">Cualquier cambio que guardes aquí actualizará automáticamente todos los botones, enlaces y formularios de la página.</p>
+        </div>
+
+        <form onsubmit="saveContactAndSocialSettings(event)" class="space-y-6">
+          <div class="p-5 rounded-2xl bg-obsidian/70 border border-white/10 space-y-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-champagne">Canales Directos de Atención</h4>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs text-zinc-300 mb-1.5">WhatsApp Business (con lada país)</label>
+                <input type="text" id="cfgWhatsapp" value="525512345678" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-white/15 text-sm text-alabaster" />
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-300 mb-1.5">Teléfono Directo Visible</label>
+                <input type="text" id="cfgPhone" value="+52 55 1234 5678" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-white/15 text-sm text-alabaster" />
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-300 mb-1.5">Correo Electrónico Oficial</label>
+                <input type="email" id="cfgEmail" value="contacto@salondiana.com" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-white/15 text-sm text-alabaster" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-zinc-300 mb-1.5">Dirección Física</label>
+                <input type="text" id="cfgAddress" value="Av. Cuauhtémoc 150" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-white/15 text-sm text-alabaster" />
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-300 mb-1.5">Enlace Google Maps</label>
+                <input type="url" id="cfgMapsUrl" value="https://share.google/vjGKLNdT0eqtDllNt" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-white/15 text-sm text-alabaster" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-zinc-300 mb-1.5">Mensaje Predeterminado al abrir WhatsApp</label>
+              <input type="text" id="cfgWhatsappMsg" value="Hola Salón Diana, me gustaría agendar una visita privada y recibir información para mi evento." class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-white/15 text-sm text-alabaster" />
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-obsidian/70 border border-white/10 space-y-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-champagne">Enlaces de Redes Sociales Oficiales</h4>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs text-zinc-300 mb-1.5">Instagram URL</label>
+                <input type="url" id="cfgInstagram" value="https://instagram.com" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-white/15 text-sm text-alabaster" />
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-300 mb-1.5">Facebook URL</label>
+                <input type="url" id="cfgFacebook" value="https://facebook.com" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-white/15 text-sm text-alabaster" />
+              </div>
+              <div>
+                <label class="block text-xs text-zinc-300 mb-1.5">TikTok URL</label>
+                <input type="url" id="cfgTiktok" value="https://tiktok.com" class="w-full px-3.5 py-2.5 rounded-xl bg-emeraldDeep border border-white/15 text-sm text-alabaster" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="px-6 py-3.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm shadow-lg hover:brightness-110 transition">
+              Guardar y Aplicar Cambios en Toda la Web
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBox" class="fixed top-24 right-4 z-50 hidden max-w-sm glass-panel border border-champagne/60 rounded-2xl p-4 shadow-2xl flex items-center gap-3">
+    <div class="w-8 h-8 rounded-full bg-forestBrand text-champagneLight flex items-center justify-center shrink-0">
+      <i data-lucide="sparkles" class="w-4 h-4"></i>
+    </div>
+    <p id="toastMessage" class="text-xs sm:text-sm text-alabaster font-medium"></p>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // ---------- 1. STATE & BRAND CONFIGURATION ----------
+    const ADMIN_PIN = 'DIANA2026';
+    let isAdmin = false;
+    let currentFilter = 'all';
+    let currentLayoutFormat = 'banquete';
+    let pendingDeleteId = null;
+
+    let siteConfig = {
+      whatsapp: '525512345678',
+      phoneDisplay: '+52 55 1234 5678',
+      email: 'contacto@salondiana.com',
+      address: 'Av. Cuauhtémoc 150',
+      mapsUrl: 'https://share.google/vjGKLNdT0eqtDllNt',
+      whatsappDefaultMsg: 'Hola Salón Diana, me gustaría agendar una visita privada y recibir información para mi evento.',
+      instagram: 'https://instagram.com',
+      facebook: 'https://facebook.com',
+      tiktok: 'https://tiktok.com'
+    };
+
+    // Gallery Media Items
+    let mediaItems = [
+      {
+        id: 1,
+        type: 'image',
+        url: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85',
+        title: 'Salón Principal Monumental (100 a 900 Invitados)',
+        category: 'espacios',
+        desc: 'Arquitectura señorial con amplitud para montajes de banquete o cóctel y pista iluminada.'
+      },
+      {
+        id: 2,
+        type: 'image',
+        url: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=85',
+        title: 'Excelencia Gastronómica & Menús por Tiempos',
+        category: 'gastronomia',
+        desc: 'Platillos de alta cocina con degustación previa, mixología de autor y tornaboda.'
+      },
+      {
+        id: 3,
+        type: 'image',
+        url: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=85',
+        title: 'Iluminación Robótica, Pantallas LED & Show en Vivo',
+        category: 'produccion',
+        desc: 'Producción escénica completa con DJ, mariachi, grupo musical en vivo y efectos especiales.'
+      },
+      {
+        id: 4,
+        type: 'image',
+        url: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=85',
+        title: 'Mobiliario de Lujo & Decoración Floral',
+        category: 'espacios',
+        desc: 'Montajes personalizados con cristalería fina y coordinación minuto a minuto.'
+      },
+      {
+        id: 5,
+        type: 'image',
+        url: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=85',
+        title: 'Mixología & Barra Libre VIP',
+        category: 'gastronomia',
+        desc: 'Coctelería de bienvenida y servicio continuo en mesa durante toda la celebración.'
+      },
+      {
+        id: 6,
+        type: 'image',
+        url: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1400&q=85',
+        title: 'Pista Iluminada & Audio Profesional',
+        category: 'produccion',
+        desc: 'Ambiente vibrante y acústica impecable para bodas, XV años, graduaciones y galas.'
+      }
+    ];
+
+    // 360° Services Data (Exact match with User Brief)
+    const pillarsData = [
+      {
+        badge: '01 • Excelencia Culinaria',
+        title: 'Gastronomía y Bebidas de Autor',
+        desc: 'Nuestra cocina es uno de los mayores orgullos de Salón Diana. Diseñamos menús por tiempos con ingredientes de primera calidad, acompañados de degustaciones previas para que elijas con total seguridad cada sabor de tu celebración.',
+        img: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1000&q=85',
+        features: [
+          'Menús por tiempos de alta gastronomía',
+          'Degustaciones previas personalizadas',
+          'Mixología creativa y barra libre',
+          'Tornaboda para cerrar la noche con broche de oro'
+        ]
+      },
+      {
+        badge: '02 • Atmósfera & Espectáculo',
+        title: 'Producción Escénica, Tecnología y Música en Vivo',
+        desc: 'Creamos un espectáculo visual y sonoro envolvente que mantiene a todos tus invitados en la pista iluminada desde el primer momento hasta el final de la fiesta.',
+        img: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1000&q=85',
+        features: [
+          'Audio profesional y DJ versátil',
+          'Iluminación arquitectónica y robótica',
+          'Pantallas LED y efectos especiales',
+          'Mariachi y grupo musical en vivo'
+        ]
+      },
+      {
+        badge: '03 • Elegancia & Logística',
+        title: 'Diseño, Mobiliario y Protocolo Minuto a Minuto',
+        desc: 'Bajo la supervisión directa del Lic. Ángel Panales, nuestro equipo de Event Planners, personal de servicio y seguridad opera con precisión absoluta para que tú solo disfrutes.',
+        img: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=85',
+        features: [
+          'Mobiliario de lujo y decoración floral',
+          'Coordinación minuto a minuto (Event Planner)',
+          'Personal de servicio altamente capacitado',
+          'Seguridad privada y valet parking en Av. Cuauhtémoc 150'
+        ]
+      }
+    ];
+
+    // Visitor Leads List (CRM state for Admin Panel)
+    let capturedLeads = [
+      {
+        id: 201,
+        name: 'Sofía Valenzuela',
+        eventType: 'Boda',
+        phone: '55 8765 4321',
+        email: 'sofia.valenzuela@ejemplo.com',
+        date: 'Noviembre 2026',
+        guests: '350 - 500 invitados',
+        format: 'Montaje Banquete Formal',
+        notes: 'Nos gustaría agendar visita en Av. Cuauhtémoc 150 con el Lic. Ángel Panales.',
+        status: 'Nuevo',
+        timestamp: 'Hoy, 19:15 hrs'
+      },
+      {
+        id: 202,
+        name: 'Carlos Eduardo Méndez',
+        eventType: 'Gala Corporativa',
+        phone: '55 2345 6789',
+        email: 'cmendez@corporativo.mx',
+        date: 'Diciembre 2026',
+        guests: '700 - 900 invitados',
+        format: 'Montaje Banquete Formal',
+        notes: 'Buscamos cena de gala con grupo musical en vivo, pantallas LED y valet parking.',
+        status: 'En Seguimiento',
+        timestamp: 'Ayer, 16:30 hrs'
+      }
+    ];
+
+    // ---------- 2. INITIALIZATION ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      selectPillar(0);
+      updateCapacitySimulator();
+      renderGallery();
+      renderAdminLeads();
+      initScrollReveal();
+    });
+
+    // ---------- 3. INTERACTIVE SIMULATOR & UI ----------
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function setHeroMood(mood, btn) {
+      const overlay = document.getElementById('heroMoodOverlay');
+      overlay.classList.remove('mood-emerald', 'mood-gold', 'mood-royal');
+      overlay.classList.add(`mood-${mood}`);
+
+      document.querySelectorAll('.mood-btn').forEach(b => {
+        b.classList.remove('bg-champagne', 'text-obsidian', 'font-semibold');
+        b.classList.add('bg-white/5', 'text-zinc-300', 'font-medium');
+      });
+      btn.classList.remove('bg-white/5', 'text-zinc-300', 'font-medium');
+      btn.classList.add('bg-champagne', 'text-obsidian', 'font-semibold');
+    }
+
+    function setLayoutFormat(format, btn) {
+      currentLayoutFormat = format;
+      document.querySelectorAll('.layout-fmt-btn').forEach(b => {
+        b.classList.remove('bg-champagne', 'text-obsidian', 'font-bold');
+        b.classList.add('bg-white/5', 'text-zinc-300', 'font-medium', 'border', 'border-white/15');
+      });
+      btn.classList.remove('bg-white/5', 'text-zinc-300', 'font-medium', 'border', 'border-white/15');
+      btn.classList.add('bg-champagne', 'text-obsidian', 'font-bold');
+      updateCapacitySimulator();
+    }
+
+    function updateCapacitySimulator() {
+      const guests = parseInt(document.getElementById('guestRangeSlider').value, 10);
+      document.getElementById('guestCountDisplay').textContent = guests;
+
+      const titleEl = document.getElementById('simTitle');
+      const descEl = document.getElementById('simDesc');
+
+      if (guests <= 250) {
+        titleEl.textContent = currentLayoutFormat === 'banquete'
+          ? 'Recepción Exclusiva & Atmósfera Íntima'
+          : 'Cóctel VIP & Lounge Contemporáneo';
+        descEl.textContent = currentLayoutFormat === 'banquete'
+          ? `Configuración acogedora para ${guests} invitados con mesas de lujo, pista central iluminada y atención personalizada de guante blanco.`
+          : `Distribución dinámica tipo cóctel para ${guests} personas con islas gastronómicas, barra de mixología y pista iluminada.`;
+      } else if (guests <= 550) {
+        titleEl.textContent = currentLayoutFormat === 'banquete'
+          ? 'Gala Imperial en Salón Principal'
+          : 'Gran Recepción Social & Escenario Vivo';
+        descEl.textContent = currentLayoutFormat === 'banquete'
+          ? `Montaje equilibrado para ${guests} invitados con amplia pista iluminada, escenario para grupo musical o mariachi y servicio sincronizado por tiempos.`
+          : `Espacio fluido para ${guests} asistentes con zonas lounge, pantallas LED, mixología y producción escénica completa.`;
+      } else {
+        titleEl.textContent = currentLayoutFormat === 'banquete'
+          ? 'Magno Evento Monumental (Hasta 900 Personas)'
+          : 'Gran Gala Cóctel de Máxima Capacidad';
+        descEl.textContent = `Despliegue total de Salón Diana para ${guests} invitados en Av. Cuauhtémoc 150, con visibilidad panorámica a pantallas LED, pista iluminada y logística integral.`;
+      }
+    }
+
+    function transferSimulatorToForm() {
+      const guests = parseInt(document.getElementById('guestRangeSlider').value, 10);
+      const selectGuests = document.getElementById('leadGuests');
+      if (guests <= 200) selectGuests.value = '100 - 200 invitados';
+      else if (guests <= 350) selectGuests.value = '200 - 350 invitados';
+      else if (guests <= 500) selectGuests.value = '350 - 500 invitados';
+      else if (guests <= 700) selectGuests.value = '500 - 700 invitados';
+      else selectGuests.value = '700 - 900 invitados';
+
+      document.getElementById('leadFormat').value = currentLayoutFormat === 'banquete'
+        ? 'Montaje Banquete Formal'
+        : 'Recepción Tipo Cóctel';
+
+      document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Configuración para ${guests} invitados aplicada en el formulario`);
+    }
+
+    function selectPillar(index) {
+      const data = pillarsData[index];
+      document.querySelectorAll('.pillar-tab').forEach((tab, idx) => {
+        if (idx === index) {
+          tab.classList.remove('border-white/10', 'bg-emeraldDeep/70');
+          tab.classList.add('border-champagne', 'bg-forestBrand/35');
+        } else {
+          tab.classList.remove('border-champagne', 'bg-forestBrand/35');
+          tab.classList.add('border-white/10', 'bg-emeraldDeep/70');
+        }
+      });
+
+      document.getElementById('pillarBadge').textContent = data.badge;
+      document.getElementById('pillarTitle').textContent = data.title;
+      document.getElementById('pillarDesc').textContent = data.desc;
+      document.getElementById('pillarImg').src = data.img;
+
+      document.getElementById('pillarFeatures').innerHTML = data.features.map(f => `
+        <div class="flex items-center gap-2.5 text-sm text-zinc-200 bg-obsidian/70 p-3 rounded-xl border border-white/10">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-champagne shrink-0"></i>
+          <span>${f}</span>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ---------- 4. GALLERY & LIGHTBOX ----------
+    function filterGallery(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+        b.classList.remove('bg-champagne', 'text-obsidian', 'font-semibold');
+        b.classList.add('bg-obsidian/70', 'text-zinc-300', 'font-medium', 'border', 'border-white/15');
+      });
+      btn.classList.remove('bg-obsidian/70', 'text-zinc-300', 'font-medium', 'border', 'border-white/15');
+      btn.classList.add('bg-champagne', 'text-obsidian', 'font-semibold');
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const filtered = mediaItems.filter(item => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'video') return item.type === 'video';
+        return item.category === currentFilter;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-panel rounded-3xl p-12 text-center space-y-3">
+            <i data-lucide="film" class="w-10 h-10 text-champagne mx-auto"></i>
+            <h3 class="font-serif text-2xl text-alabaster">Aún no hay videos publicados en esta sección</h3>
+            <p class="text-sm text-zinc-400">Desde el Panel Administrativo puedes subir clips de tus eventos en segundos.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div onclick="openLightbox(${item.id})" class="group glass-panel glass-card-hover rounded-3xl overflow-hidden cursor-pointer flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden bg-black">
+            ${item.type === 'video' ? `
+              <video src="${item.url}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"></video>
+              <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-obsidian/85 border border-champagne/50 text-champagneLight text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                <span>Video</span>
+              </div>
+            ` : `
+              <img 
+                src="${item.url}" 
+                onerror="this.src='https://placehold.co/800x600/0B1910/D4AF37?text=Salon+Diana'"
+                alt="${item.title}" 
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+              />
+            `}
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-80"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-widest text-champagneLight font-semibold">
+                ${getCategoryLabel(item.category)}
+              </span>
+              <span class="w-8 h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-champagne group-hover:text-obsidian transition">
+                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-alabaster group-hover:text-champagneLight transition">${item.title}</h3>
+              <p class="text-xs text-zinc-400 mt-1.5 line-clamp-2">${item.desc || 'Experiencia irrepetible en Salón Diana.'}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function getCategoryLabel(cat) {
+      const map = {
+        espacios: 'Salón & Pista Iluminada',
+        gastronomia: 'Alta Gastronomía',
+        produccion: 'Show & Música en Vivo'
+      };
+      return map[cat] || 'Salón Diana';
+    }
+
+    function openLightbox(id) {
+      const item = mediaItems.find(m => m.id === id);
+      if (!item) return;
+
+      const content = document.getElementById('lightboxContent');
+      if (item.type === 'video') {
+        content.innerHTML = `<video src="${item.url}" controls autoplay class="w-full max-h-[72vh] object-contain"></video>`;
+      } else {
+        content.innerHTML = `<img src="${item.url}" onerror="this.src='https://placehold.co/1200x800/0B1910/D4AF37?text=Salon+Diana'" alt="${item.title}" class="w-full max-h-[72vh] object-contain" />`;
+      }
+
+      document.getElementById('lightboxCategory').textContent = getCategoryLabel(item.category);
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxDesc').textContent = item.desc || '';
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxContent').innerHTML = '';
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    // ---------- 5. LEAD CAPTURE & DIRECT CONTACT ----------
+    function selectEventType(type, btn) {
+      document.getElementById('selectedEventType').value = type;
+      document.querySelectorAll('.event-chip').forEach(chip => {
+        chip.classList.remove('border-champagne', 'bg-forestBrand/50', 'text-champagneLight', 'font-semibold');
+        chip.classList.add('border-white/15', 'bg-obsidian/60', 'text-zinc-300', 'font-medium');
+      });
+      btn.classList.remove('border-white/15', 'bg-obsidian/60', 'text-zinc-300', 'font-medium');
+      btn.classList.add('border-champagne', 'bg-forestBrand/50', 'text-champagneLight', 'font-semibold');
+    }
+
+    function handleLeadSubmit(e) {
+      e.preventDefault();
+      const eventType = document.getElementById('selectedEventType').value;
+      const name = document.getElementById('leadName').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+      const email = document.getElementById('leadEmail').value.trim();
+      const date = document.getElementById('leadDate').value.trim() || 'Por definir';
+      const guests = document.getElementById('leadGuests').value;
+      const format = document.getElementById('leadFormat').value;
+      const notes = document.getElementById('leadNotes').value.trim();
+
+      const newLead = {
+        id: Date.now(),
+        name,
+        eventType,
+        phone,
+        email,
+        date,
+        guests,
+        format,
+        notes,
+        status: 'Nuevo',
+        timestamp: 'Recién enviado'
+      };
+
+      capturedLeads.unshift(newLead);
+      updateLeadCounters();
+      renderAdminLeads();
+
+      document.getElementById('leadCaptureForm').classList.add('hidden');
+      document.getElementById('leadSuccessBox').classList.remove('hidden');
+
+      const waMsg = `Hola Salón Diana (Lic. Ángel Panales). Soy ${name}, acabo de registrar mi solicitud para un evento tipo *${eventType}* (${guests}, ${format}) para la fecha tentativa: ${date}. Me gustaría agendar una visita en Av. Cuauhtémoc 150.`;
+      document.getElementById('postSubmitWhatsappBtn').onclick = () => openWhatsAppDirect(waMsg);
+
+      showToast('¡Solicitud registrada! Nuestro equipo te contactará a la brevedad.');
+    }
+
+    function resetLeadForm() {
+      document.getElementById('leadCaptureForm').reset();
+      document.getElementById('leadCaptureForm').classList.remove('hidden');
+      document.getElementById('leadSuccessBox').classList.add('hidden');
+    }
+
+    function openWhatsAppDirect(customMessage) {
+      const msg = customMessage || siteConfig.whatsappDefaultMsg;
+      const cleanNumber = siteConfig.whatsapp.replace(/\D/g, '');
+      const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyContactValue(type) {
+      const text = type === 'phone' ? siteConfig.phoneDisplay : siteConfig.email;
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(type === 'phone' ? 'Teléfono copiado al portapapeles' : 'Correo copiado al portapapeles');
+    }
+
+    // ---------- 6. ADMIN AUTHENTICATION & STUDIO ----------
+    function handleAdminTrigger() {
+      if (isAdmin) {
+        openAdminStudio('leads');
+      } else {
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+      }
+    }
+
+    function closeAdminLogin() {
+      document.getElementById('adminLoginModal').classList.add('hidden');
+      document.getElementById('adminLoginError').classList.add('hidden');
+    }
+
+    function fillDemoPin() {
+      document.getElementById('adminPinInput').value = ADMIN_PIN;
+    }
+
+    function submitAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminPinInput').value.trim();
+      if (input === ADMIN_PIN) {
+        isAdmin = true;
+        closeAdminLogin();
+        activateAdminUI();
+        openAdminStudio('leads');
+        showToast('Bienvenido al Panel Administrativo de Salón Diana');
+      } else {
+        document.getElementById('adminLoginError').classList.remove('hidden');
+      }
+    }
+
+    function activateAdminUI() {
+      document.getElementById('adminActiveBanner').classList.remove('hidden');
+      document.getElementById('galleryAdminBar').classList.remove('hidden');
+      document.getElementById('headerAdminLabel').textContent = 'Panel';
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      document.getElementById('adminActiveBanner').classList.add('hidden');
+      document.getElementById('galleryAdminBar').classList.add('hidden');
+      document.getElementById('headerAdminLabel').textContent = 'Admin';
+      closeAdminStudio();
+      showToast('Sesión administrativa cerrada');
+    }
+
+    function openAdminStudio(tab = 'leads') {
+      document.getElementById('adminStudioModal').classList.remove('hidden');
+      switchStudioTab(tab);
+      renderAdminLeads();
+      renderAdminMediaList();
+      lucide.createIcons();
+    }
+
+    function closeAdminStudio() {
+      document.getElementById('adminStudioModal').classList.add('hidden');
+    }
+
+    function switchStudioTab(tab) {
+      const tabs = ['leads', 'upload', 'manage', 'settings'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`studioTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        const pane = document.getElementById(`studioPane${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (t === tab) {
+          btn.classList.add('border-champagne', 'text-champagneLight', 'font-semibold');
+          btn.classList.remove('border-transparent', 'text-zinc-400', 'font-medium');
+          pane.classList.remove('hidden');
+        } else {
+          btn.classList.remove('border-champagne', 'text-champagneLight', 'font-semibold');
+          btn.classList.add('border-transparent', 'text-zinc-400', 'font-medium');
+          pane.classList.add('hidden');
+        }
+      });
+    }
+
+    // Leads Management & Follow-up Status
+    function updateLeadCounters() {
+      document.getElementById('bannerLeadCount').textContent = capturedLeads.length;
+      document.getElementById('tabLeadCount').textContent = capturedLeads.length;
+    }
+
+    function updateLeadStatus(id, newStatus) {
+      const lead = capturedLeads.find(l => l.id === id);
+      if (lead) {
+        lead.status = newStatus;
+        showToast(`Estatus de ${lead.name} actualizado a "${newStatus}"`);
+      }
+    }
+
+    function renderAdminLeads() {
+      const container = document.getElementById('adminLeadsList');
+      if (capturedLeads.length === 0) {
+        container.innerHTML = `<p class="text-sm text-zinc-400">Aún no hay visitantes registrados.</p>`;
+        return;
+      }
+
+      container.innerHTML = capturedLeads.map(lead => `
+        <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/85 border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-alabaster text-base">${lead.name}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-forestBrand text-champagneLight border border-champagne/30 text-xs font-semibold">${lead.eventType}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-zinc-200 text-xs">${lead.guests || 'Aforo por definir'}</span>
+              <span class="text-xs text-zinc-500">&bull; ${lead.timestamp}</span>
+            </div>
+            <p class="text-xs text-zinc-300">
+              <strong>Tel/WA:</strong> ${lead.phone} &nbsp;|&nbsp; <strong>Correo:</strong> ${lead.email} &nbsp;|&nbsp; <strong>Fecha:</strong> ${lead.date}
+            </p>
+            ${lead.notes ? `<p class="text-xs text-zinc-400 italic">"${lead.notes}"</p>` : ''}
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select onchange="updateLeadStatus(${lead.id}, this.value)" class="px-3 py-2 rounded-xl bg-emeraldDeep border border-champagne/30 text-xs text-alabaster focus:outline-none">
+              <option value="Nuevo" ${lead.status === 'Nuevo' ? 'selected' : ''}>Estatus: Nuevo</option>
+              <option value="En Seguimiento" ${lead.status === 'En Seguimiento' ? 'selected' : ''}>En Seguimiento</option>
+              <option value="Cita Agendada" ${lead.status === 'Cita Agendada' ? 'selected' : ''}>Cita Agendada</option>
+              <option value="Evento Confirmado" ${lead.status === 'Evento Confirmado' ? 'selected' : ''}>Evento Confirmado</option>
+            </select>
+            <button onclick="openWhatsAppDirect('Hola ${lead.name}, te saludamos de Salón Diana (Lic. Ángel Panales) respecto a tu evento de ${lead.eventType}.')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // Media Upload & Custom Logo Upload (via URL.createObjectURL)
+    let stagedFileObjectUrl = null;
+    let stagedFileType = 'image';
+
+    function previewSelectedFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      stagedFileObjectUrl = URL.createObjectURL(file);
+      stagedFileType = file.type.startsWith('video/') ? 'video' : 'image';
+
+      document.getElementById('uploadPlaceholder').classList.add('hidden');
+      document.getElementById('uploadFilePreview').classList.remove('hidden');
+      document.getElementById('selectedFileName').textContent = `${file.name} (${stagedFileType === 'video' ? 'Video' : 'Fotografía'})`;
+    }
+
+    function handleCustomLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const logoUrl = URL.createObjectURL(file);
+      document.getElementById('brandDefaultSvg').classList.add('hidden');
+      const img = document.getElementById('brandCustomImg');
+      img.src = logoUrl;
+      img.classList.remove('hidden');
+      showToast('Logotipo actualizado en el encabezado principal');
+    }
+
+    function handleAdminMediaUpload(e) {
+      e.preventDefault();
+      const externalUrl = document.getElementById('mediaExternalUrl').value.trim();
+      const title = document.getElementById('mediaTitle').value.trim();
+      const category = document.getElementById('mediaCategory').value;
+      const desc = document.getElementById('mediaDesc').value.trim();
+      const setAsHero = document.getElementById('setAsHeroCheck').checked;
+
+      let finalUrl = stagedFileObjectUrl || externalUrl;
+      let finalType = stagedFileType;
+
+      if (!finalUrl) {
+        showToast('Selecciona un archivo de imagen/video o pega un enlace directo.');
+        return;
+      }
+
+      if (!stagedFileObjectUrl && externalUrl) {
+        finalType = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(externalUrl) ? 'video' : 'image';
+      }
+
+      const newItem = {
+        id: Date.now(),
+        type: finalType,
+        url: finalUrl,
+        title,
+        category,
+        desc: desc || 'Producción exclusiva en Salón Diana.'
+      };
+
+      mediaItems.unshift(newItem);
+      if (setAsHero) applyHeroMedia(newItem);
+
+      document.getElementById('adminUploadForm').reset();
+      stagedFileObjectUrl = null;
+      document.getElementById('uploadPlaceholder').classList.remove('hidden');
+      document.getElementById('uploadFilePreview').classList.add('hidden');
+
+      renderGallery();
+      renderAdminMediaList();
+      showToast(setAsHero ? 'Publicado en galería y actualizado como portada principal' : '¡Contenido publicado en Salón Diana!');
+      switchStudioTab('manage');
+    }
+
+    function applyHeroMedia(item) {
+      const imgEl = document.getElementById('heroBgImage');
+      const vidEl = document.getElementById('heroBgVideo');
+
+      if (item.type === 'video') {
+        imgEl.classList.add('hidden');
+        vidEl.src = item.url;
+        vidEl.classList.remove('hidden');
+        vidEl.play().catch(() => {});
+      } else {
+        vidEl.pause();
+        vidEl.classList.add('hidden');
+        imgEl.src = item.url;
+        imgEl.classList.remove('hidden');
+      }
+    }
+
+    function renderAdminMediaList() {
+      const list = document.getElementById('adminMediaList');
+      list.innerHTML = mediaItems.map(item => `
+        <div class="p-4 rounded-2xl bg-obsidian/85 border border-white/10 flex gap-4 items-center">
+          <div class="w-20 h-20 rounded-xl overflow-hidden bg-black shrink-0 relative">
+            ${item.type === 'video' 
+              ? `<video src="${item.url}" muted class="w-full h-full object-cover"></video>`
+              : `<img src="${item.url}" onerror="this.src='https://placehold.co/200x200/0B1910/D4AF37?text=SD'" class="w-full h-full object-cover" />`
+            }
+          </div>
+          <div class="flex-1 min-w-0">
+            <span class="text-[10px] uppercase tracking-wider text-champagne font-semibold">${item.type === 'video' ? 'Video' : 'Fotografía'}</span>
+            <h4 class="text-sm font-bold text-alabaster truncate">${item.title}</h4>
+            <div class="flex flex-wrap gap-2 mt-2">
+              <button onclick="setItemAsHero(${item.id})" class="px-2.5 py-1 rounded-lg bg-forestBrand hover:bg-forestRich text-champagneLight text-[11px] font-semibold transition">
+                Fijar Portada
+              </button>
+              ${pendingDeleteId === item.id ? `
+                <button onclick="confirmDeleteMedia(${item.id})" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-bold">
+                  Confirmar
+                </button>
+                <button onclick="cancelDeleteMedia()" class="px-2 py-1 rounded-lg bg-white/10 text-zinc-300 text-[11px]">
+                  Cancelar
+                </button>
+              ` : `
+                <button onclick="requestDeleteMedia(${item.id})" class="px-2.5 py-1 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-300 text-[11px] transition">
+                  Eliminar
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setItemAsHero(id) {
+      const item = mediaItems.find(m => m.id === id);
+      if (!item) return;
+      applyHeroMedia(item);
+      showToast(`"${item.title}" ahora es la portada principal.`);
+    }
+
+    function requestDeleteMedia(id) {
+      pendingDeleteId = id;
+      renderAdminMediaList();
+    }
+
+    function cancelDeleteMedia() {
+      pendingDeleteId = null;
+      renderAdminMediaList();
+    }
+
+    function confirmDeleteMedia(id) {
+      mediaItems = mediaItems.filter(m => m.id !== id);
+      pendingDeleteId = null;
+      renderGallery();
+      renderAdminMediaList();
+      showToast('Elemento eliminado de la galería');
+    }
+
+    // Save Contact & Social Media Settings in Real Time
+    function saveContactAndSocialSettings(e) {
+      e.preventDefault();
+      siteConfig.whatsapp = document.getElementById('cfgWhatsapp').value.trim();
+      siteConfig.phoneDisplay = document.getElementById('cfgPhone').value.trim();
+      siteConfig.email = document.getElementById('cfgEmail').value.trim();
+      siteConfig.address = document.getElementById('cfgAddress').value.trim();
+      siteConfig.mapsUrl = document.getElementById('cfgMapsUrl').value.trim();
+      siteConfig.whatsappDefaultMsg = document.getElementById('cfgWhatsappMsg').value.trim();
+      siteConfig.instagram = document.getElementById('cfgInstagram').value.trim();
+      siteConfig.facebook = document.getElementById('cfgFacebook').value.trim();
+      siteConfig.tiktok = document.getElementById('cfgTiktok').value.trim();
+
+      const cleanTel = siteConfig.phoneDisplay.replace(/\s+/g, '');
+
+      // Update visible labels
+      document.getElementById('displayWhatsapp').textContent = siteConfig.phoneDisplay;
+      document.getElementById('displayPhone').textContent = siteConfig.phoneDisplay;
+      document.getElementById('displayEmail').textContent = siteConfig.email;
+      document.getElementById('displayAddress').textContent = siteConfig.address;
+      document.getElementById('footerAddress').textContent = `${siteConfig.address} • Estacionamiento & Valet Parking`;
+
+      // Update hrefs
+      document.getElementById('phoneHref').href = `tel:${cleanTel}`;
+      document.getElementById('footerPhoneBtn').href = `tel:${cleanTel}`;
+      document.getElementById('dockPhoneBtn').href = `tel:${cleanTel}`;
+      document.getElementById('emailHref').href = `mailto:${siteConfig.email}`;
+      document.getElementById('footerEmailBtn').href = `mailto:${siteConfig.email}`;
+      document.getElementById('mapsDirectLink').href = siteConfig.mapsUrl;
+      document.getElementById('footerMapsBtn').href = siteConfig.mapsUrl;
+      document.getElementById('googleReviewsLink').href = siteConfig.mapsUrl;
+
+      // Update Social Links
+      document.getElementById('socialInstagramLink').href = siteConfig.instagram;
+      document.getElementById('socialFacebookLink').href = siteConfig.facebook;
+      document.getElementById('socialTiktokLink').href = siteConfig.tiktok;
+
+      showToast('Datos de contacto y redes sociales actualizados en toda la página');
+    }
+
+    // ---------- 7. TOAST & SCROLL REVEAL ----------
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 4200);
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
